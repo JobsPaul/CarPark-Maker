@@ -1,5 +1,5 @@
 [Unit]
-Description=Android Auto Maker (local APK converter)
+Description=CarPark Maker (local APK converter)
 After=network.target
 
 [Service]

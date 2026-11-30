@@ -1,8 +1,8 @@
-# Android Auto Maker
+# CarPark Maker
 
 Put an ordinary Android app on the car screen while the car is parked or moving.
 
-Android Auto Maker takes an APK or an XAPK and prepares a single APK that Android Auto can offer as a parked game. The app's own screen stays available while the car is parked. You can save that APK, or install it on the phone from the website or from the Android Auto Maker app.
+CarPark Maker takes an APK or an XAPK and prepares a single APK that Android Auto can offer as a parked game. The app's own screen stays available while the car is parked. You can save that APK, or install it on the phone from the website or from the CarPark Maker app.
 
 An XAPK, including split packages saved as `.apks` content inside an `.xapk` file, comes back as one normal APK. The result is installed the same way as an APK you uploaded yourself, so Android Auto can list it.
 
@@ -73,16 +73,16 @@ Easiest (Debian/Fedora/Arch/openSUSE):
 curl -fsSL https://raw.githubusercontent.com/malebuffy/AndroidAutoMaker/master/install.sh | bash
 ```
 
-This installs `nodejs>=18`, `java>=17`, `adb`, downloads the app to `/opt/android-auto-maker`, fetches `build-tools` (`zipalign`, `apksigner.jar`, `aapt`) via Google's commandline tools (SDK license, not bundled here), runs `npm install`, and enables a `systemd --user` service. Open `http://127.0.0.1:4173`.
+This installs `nodejs>=18`, `java>=17`, `adb`, downloads the app to `/opt/carpark-maker`, fetches `build-tools` (`zipalign`, `apksigner.jar`, `aapt`) via Google's commandline tools (SDK license, not bundled here), runs `npm install`, and enables a `systemd --user` service. Open `http://127.0.0.1:4173`.
 
-Env overrides: `REPO=`, `REF=`, `PREFIX=` (e.g. `PREFIX=$HOME/android-auto-maker` for rootless), `PORT=`, `BUILD_TOOLS_VERSION=`.
+Env overrides: `REPO=`, `REF=`, `PREFIX=` (e.g. `PREFIX=$HOME/carpark-maker` for rootless), `PORT=`, `BUILD_TOOLS_VERSION=`.
 
-On Arch Linux, install the `-git` package from the AUR instead (same layout under `/opt/android-auto-maker`):
+On Arch Linux, install the `-git` package from the AUR instead (same layout under `/opt/carpark-maker`):
 
 ```bash
-yay -S android-auto-maker-git
-sudo android-auto-maker-setup
-systemctl --user enable --now android-auto-maker.service
+yay -S carpark-maker-git
+sudo carpark-maker-setup
+systemctl --user enable --now carpark-maker.service
 ```
 
 Package page: https://aur.archlinux.org/packages/android-auto-maker-git — `packaging/aur/` holds the AUR sources (`PKGBUILD`, `.SRCINFO`, service/desktop/setup helper). It tracks the `linux-install` branch until upstream merges it.
@@ -94,7 +94,7 @@ packaging/make-deb.sh [version] [out-dir]  # -> dist/*.deb (Debian/Ubuntu)
 packaging/make-rpm.sh [version] [out-dir]  # -> dist/*.rpm (needs rpmbuild)
 ```
 
-Both wrap the same `/opt/android-auto-maker` layout with a `/usr/bin/android-auto-maker` launcher. Run `install.sh` once afterwards to fetch the SDK `build-tools` (same reason: not redistributable). For an AppImage, bundle the same tree plus a Node binary and JRE with `appimagetool` and an `AppRun` of `node /usr/app/server.js`.
+Both wrap the same `/opt/carpark-maker` layout with a `/usr/bin/carpark-maker` launcher. Run `install.sh` once afterwards to fetch the SDK `build-tools` (same reason: not redistributable). For an AppImage, bundle the same tree plus a Node binary and JRE with `appimagetool` and an `AppRun` of `node /usr/app/server.js`.
 
 The finished APK stays available for repeat downloads until the job expires an hour after it finishes. Jobs that fail (e.g. **Install on phone** with no device) keep their log on the page so the cause can be read.
 
@@ -105,14 +105,14 @@ The finished APK stays available for repeat downloads until the job expires an h
 
 ## Use the Android app
 
-Install Android Auto Maker on the phone. The maker app itself runs on Android 8.0 or newer. The parked game you prepare still needs Android 15 or newer on the phone that will show it in the car.
+Install CarPark Maker on the phone. The maker app itself runs on Android 8.0 or newer. The parked game you prepare still needs Android 15 or newer on the phone that will show it in the car.
 
 1. Press **Choose an APK or XAPK** and select the file. The chooser lists every file so an `.xapk` can be selected.
 2. Leave **Parked game** selected.
 3. Press **Create Android Auto package** and wait until it finishes.
 4. Press **Save** to keep the APK, or **Install** to install it on this phone.
 
-If Android asks for permission to install unknown apps, allow it for Android Auto Maker and press Install again. Complete the system installer. The card stays on **Installing** until the package is on the phone, or until it reports that the app was not installed. You can still save the APK if you cancel the installer.
+If Android asks for permission to install unknown apps, allow it for CarPark Maker and press Install again. Complete the system installer. The card stays on **Installing** until the package is on the phone, or until it reports that the app was not installed. You can still save the APK if you cancel the installer.
 
 Uninstall the original app first. The note on the screen says the same thing.
 
@@ -131,7 +131,7 @@ sdk.dir=C:\\Users\\YourName\\AppData\\Local\\Android\\Sdk
 4. The release build is signed with `android/release.keystore`. That file is not part of the git checkout. Create it once from the `android` folder with the JDK `keytool`:
 
 ```powershell
-& "C:\Program Files\Java\jdk-17\bin\keytool.exe" -genkeypair -keystore release.keystore -alias automaker -keyalg RSA -keysize 2048 -validity 10000 -storepass automaker -keypass automaker -dname "CN=Android Auto Maker, OU=Local, O=Local, C=US"
+& "C:\Program Files\Java\jdk-17\bin\keytool.exe" -genkeypair -keystore release.keystore -alias automaker -keyalg RSA -keysize 2048 -validity 10000 -storepass automaker -keypass automaker -dname "CN=CarPark Maker, OU=Local, O=Local, C=US"
 ```
 
 5. Build the release APK:
@@ -145,15 +145,17 @@ The APK is written to:
 
 `android/app/build/outputs/apk/release/app-release.apk`
 
-Copy that file to the phone and install it. If a previous Android Auto Maker build was signed with a different key, uninstall that copy first. A debug build and this release build do not replace each other.
+Copy that file to the phone and install it. If a previous CarPark Maker build was signed with a different key, uninstall that copy first. A debug build and this release build do not replace each other.
 
 ## Notice
 
-Android Auto Maker is an independent project. It is not affiliated with, endorsed by, or sponsored by Google LLC. Android, Android Auto, and Google Play are trademarks of Google LLC.
+CarPark Maker is an independent project. It is not affiliated with, endorsed by, or sponsored by Google LLC. Android, Android Auto, and Google Play are trademarks of Google LLC.
 
 ## License
 
-Android Auto Maker is free software under the GNU General Public License version 3. The full terms are in [LICENSE](LICENSE).
+CarPark Maker is free software under the GNU General Public License version 3. The full terms are in [LICENSE](LICENSE).
+
+CarPark Maker is a modified version of [Android Auto Maker](https://github.com/malebuffy/AndroidAutoMaker), copyright its original authors (malebuffy and contributors) and released under GPL-3.0. Changes from the original are recorded in this repository's git history, starting with the rename to CarPark Maker.
 
 ## This app is PCWAI (Proudly Coded With AI) 
 ...Or SI....how Donald likes to call it. :)

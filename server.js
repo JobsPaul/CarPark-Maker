@@ -430,7 +430,7 @@ const server = app.listen(PORT, HOST, () => {
   try {
     const java = findJava();
     assertTools();
-    for (const url of shareUrls(PORT)) console.log(`Android Auto Maker is running at ${url}`);
+    for (const url of shareUrls(PORT)) console.log(`CarPark Maker is running at ${url}`);
     console.log(`Java ${java.major} · apktool 3.0.3 · apksigner · zipalign · sessions run together`);
   } catch (error) {
     console.error(error.message);

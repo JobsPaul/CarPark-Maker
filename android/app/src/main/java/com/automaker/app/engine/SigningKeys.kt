@@ -41,7 +41,7 @@ class SigningKeys {
             // apksig signs v1 with SHA-1 for packages that support API 17 and older.
             .setDigests(KeyProperties.DIGEST_SHA1, KeyProperties.DIGEST_SHA256, KeyProperties.DIGEST_SHA512)
             .setSignaturePaddings(KeyProperties.SIGNATURE_PADDING_RSA_PKCS1)
-            .setCertificateSubject(X500Principal("CN=$packageName, O=Android Auto Maker"))
+            .setCertificateSubject(X500Principal("CN=$packageName, O=CarPark Maker"))
             .setCertificateSerialNumber(BigInteger(64, SecureRandom()).add(BigInteger.ONE))
             .setCertificateNotBefore(notBefore)
             .setCertificateNotAfter(notAfter)

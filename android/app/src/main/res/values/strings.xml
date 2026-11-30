@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Android Auto Maker</string>
+    <string name="app_name">CarPark Maker</string>
     <string name="intro_title">Show an app on Android Auto</string>
     <string name="intro_body">Choose an APK, an XAPK, or an installed app, then save or install the result.</string>
     <string name="choose_file">Choose an APK or XAPK</string>

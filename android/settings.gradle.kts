@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "AndroidAutoMaker"
+rootProject.name = "CarParkMaker"
 include(":app")

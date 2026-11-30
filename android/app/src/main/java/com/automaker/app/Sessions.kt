@@ -505,7 +505,7 @@ class SessionRepository(private val context: Context) {
         fun createNotificationChannel(context: Context) {
             val manager = context.getSystemService(NotificationManager::class.java)
             val channel = NotificationChannel(CHANNEL_ID, "Conversions", NotificationManager.IMPORTANCE_LOW)
-            channel.description = "Android Auto Maker keeps converting while a session is running."
+            channel.description = "CarPark Maker keeps converting while a session is running."
             manager.createNotificationChannel(channel)
         }
 
@@ -518,7 +518,7 @@ class SessionRepository(private val context: Context) {
             )
             return Notification.Builder(context, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_stat_car)
-                .setContentTitle("Android Auto Maker")
+                .setContentTitle("CarPark Maker")
                 .setContentText("Converting packages")
                 .setContentIntent(open)
                 .setOngoing(true)

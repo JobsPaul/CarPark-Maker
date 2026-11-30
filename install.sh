@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Android Auto Maker - Linux installer (1-liner + local install).
+# CarPark Maker - Linux installer (1-liner + local install).
 # Usage:
 #   curl -fsSL https://raw.githubusercontent.com/malebuffy/AndroidAutoMaker/master/install.sh | bash
-# Env overrides: REPO=malebuffy/AndroidAutoMaker REF=master PREFIX=/opt/android-auto-maker PORT=4173
+# Env overrides: REPO=malebuffy/CarParkMaker REF=master PREFIX=/opt/carpark-maker PORT=4173
 set -euo pipefail
 
-REPO="${REPO:-malebuffy/AndroidAutoMaker}"
+REPO="${REPO:-malebuffy/CarParkMaker}"
 REF="${REF:-master}"
-PREFIX="${PREFIX:-/opt/android-auto-maker}"
+PREFIX="${PREFIX:-/opt/carpark-maker}"
 PORT="${PORT:-4173}"
 CMDLINE_TOOLS_URL="${CMDLINE_TOOLS_URL:-https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip}"
 BUILD_TOOLS_VERSION="${BUILD_TOOLS_VERSION:-36.0.0}"
@@ -19,7 +19,7 @@ need_root_for_prefix() { [ -w "$(dirname "$PREFIX")" ] || [ "$(id -u)" -eq 0 ]; 
 SUDO=""
 if ! need_root_for_prefix; then
   SUDO="sudo"
-  command -v sudo >/dev/null || die "need write access to $PREFIX (run as root or set PREFIX=\$HOME/android-auto-maker)"
+  command -v sudo >/dev/null || die "need write access to $PREFIX (run as root or set PREFIX=\$HOME/carpark-maker)"
 fi
 
 detect_pkg() {
@@ -94,14 +94,14 @@ write_service() {
   local unit_dir="$HOME/.config/systemd/user"
   mkdir -p "$unit_dir"
   sed -e "s|@PREFIX@|$PREFIX|g" -e "s|@PORT@|$PORT|g" \
-    "$PREFIX/packaging/android-auto-maker.service" > "$unit_dir/android-auto-maker.service"
+    "$PREFIX/packaging/carpark-maker.service" > "$unit_dir/carpark-maker.service"
   if command -v systemctl >/dev/null; then
     systemctl --user daemon-reload || true
-    systemctl --user enable --now android-auto-maker.service || log "systemd start failed; run manually: PORT=$PORT node $PREFIX/server.js"
+    systemctl --user enable --now carpark-maker.service || log "systemd start failed; run manually: PORT=$PORT node $PREFIX/server.js"
   fi
   mkdir -p "$HOME/.local/share/applications"
   sed -e "s|@PREFIX@|$PREFIX|g" -e "s|@PORT@|$PORT|g" \
-    "$PREFIX/packaging/android-auto-maker.desktop" > "$HOME/.local/share/applications/android-auto-maker.desktop" || true
+    "$PREFIX/packaging/carpark-maker.desktop" > "$HOME/.local/share/applications/carpark-maker.desktop" || true
 }
 
 main() {

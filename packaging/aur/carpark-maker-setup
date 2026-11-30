@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Fetch Android SDK build-tools into /opt/android-auto-maker/tools.
+# Fetch Android SDK build-tools into /opt/carpark-maker/tools.
 # Those binaries (zipalign, apksigner.jar, libc++.so) are under the
 # Android SDK license and cannot be shipped in the package.
 set -euo pipefail
-PREFIX="${PREFIX:-/opt/android-auto-maker}"
+PREFIX="${PREFIX:-/opt/carpark-maker}"
 BUILD_TOOLS_VERSION="${BUILD_TOOLS_VERSION:-36.0.0}"
 CMDLINE_TOOLS_URL="${CMDLINE_TOOLS_URL:-https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip}"
 
 [ "$(id -u)" -eq 0 ] || { echo "run as root (or with sudo)" >&2; exit 1; }
-[ -d "$PREFIX" ] || { echo "$PREFIX not found - install android-auto-maker-git first" >&2; exit 1; }
+[ -d "$PREFIX" ] || { echo "$PREFIX not found - install carpark-maker-git first" >&2; exit 1; }
 if [ -x "$PREFIX/tools/zipalign" ] && [ -f "$PREFIX/tools/apksigner.jar" ]; then
   echo "build-tools already present in $PREFIX/tools"
   exit 0

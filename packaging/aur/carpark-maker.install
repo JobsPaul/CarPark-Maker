@@ -1,13 +1,13 @@
 post_install() {
   cat <<'EOF'
-==> Android Auto Maker installed to /opt/android-auto-maker.
+==> CarPark Maker installed to /opt/carpark-maker.
     1. Fetch the SDK build-tools once (zipalign, apksigner, libc++):
-         # android-auto-maker-setup
+         # carpark-maker-setup
        (needs network; Android SDK license applies to those binaries)
     2. Enable the service:
-         systemctl --user enable --now android-auto-maker.service
+         systemctl --user enable --now carpark-maker.service
     3. Open http://127.0.0.1:4173
-    Keys are kept in /opt/android-auto-maker/tools/keys - back it up
+    Keys are kept in /opt/carpark-maker/tools/keys - back it up
     to keep update-installs working.
 EOF
 }

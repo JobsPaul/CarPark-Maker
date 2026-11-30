@@ -90,7 +90,7 @@ android {
         val version = versionName
         outputs.configureEach {
             (this as com.android.build.gradle.internal.api.BaseVariantOutputImpl).outputFileName =
-                if (advanced) "AndroidAutoMaker-Advanced-$version.apk" else "AndroidAutoMaker-$version.apk"
+                if (advanced) "CarParkMaker-Advanced-$version.apk" else "CarParkMaker-$version.apk"
         }
     }
 }

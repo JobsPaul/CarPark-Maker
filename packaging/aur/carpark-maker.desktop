@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
-Name=Android Auto Maker
+Name=CarPark Maker
 Comment=Prepare an APK or XAPK for Android Auto
-Exec=xdg-open http://127.0.0.1:@PORT@
-Icon=@PREFIX@/public/favicon.svg
+Exec=xdg-open http://127.0.0.1:4173
+Icon=/opt/carpark-maker/public/favicon.svg
 Categories=Development;Utility;
 Terminal=false
