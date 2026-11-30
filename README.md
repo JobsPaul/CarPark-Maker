@@ -70,14 +70,12 @@ The server also runs on Linux. Java, `adb`, and `aapt` are resolved via `JAVA_HO
 Easiest (Debian/Fedora/Arch/openSUSE):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/OWNER/CarParkMaker/master/install.sh | REPO=OWNER/CarParkMaker bash
+curl -fsSL https://raw.githubusercontent.com/JobsPaul/CarPark-Maker/master/install.sh | bash
 ```
 
 This installs `nodejs>=18`, `java>=17`, `adb`, downloads the app to `/opt/carpark-maker`, fetches `build-tools` (`zipalign`, `apksigner.jar`, `aapt`) via Google's commandline tools (SDK license, not bundled here), runs `npm install`, and enables a `systemd --user` service. Open `http://127.0.0.1:4173`.
 
 Env overrides: `REPO=`, `REF=`, `PREFIX=` (e.g. `PREFIX=$HOME/carpark-maker` for rootless), `PORT=`, `BUILD_TOOLS_VERSION=`.
-
-Replace `OWNER` with the GitHub account that hosts CarPark Maker.
 
 Prebuilt packages from a checkout:
 

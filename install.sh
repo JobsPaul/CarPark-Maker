@@ -2,12 +2,11 @@
 # CarPark Maker - Linux installer (1-liner + local install).
 # Usage:
 #   curl -fsSL https://raw.githubusercontent.com/malebuffy/AndroidAutoMaker/master/install.sh | bash
-# Env overrides: REPO=OWNER/CarParkMaker REF=master PREFIX=/opt/carpark-maker PORT=4173
+# Env overrides: REPO=JobsPaul/CarPark-Maker REF=master PREFIX=/opt/carpark-maker PORT=4173
 set -euo pipefail
 
-REPO="${REPO:-OWNER/CarParkMaker}"
+REPO="${REPO:-JobsPaul/CarPark-Maker}"
 REF="${REF:-master}"
-[ "${REPO%%/*}" != "OWNER" ] || { echo "set REPO=<github-user>/CarParkMaker (the repository has not been published yet)" >&2; exit 1; }
 PREFIX="${PREFIX:-/opt/carpark-maker}"
 PORT="${PORT:-4173}"
 CMDLINE_TOOLS_URL="${CMDLINE_TOOLS_URL:-https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip}"
