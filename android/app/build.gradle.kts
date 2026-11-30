@@ -1,7 +1,19 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
 }
+
+// Release signing secrets live outside git: android/keystore.properties
+// (storeFile, storePassword, keyAlias, keyPassword) or the matching
+// CARPARK_* environment variables. See README "Build the Android app".
+val signing = Properties().apply {
+    val f = rootProject.file("keystore.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+fun secret(key: String, env: String): String? =
+    signing.getProperty(key) ?: System.getenv(env)
 
 android {
     namespace = "com.automaker.app"
@@ -17,16 +29,6 @@ android {
         vectorDrawables.useSupportLibrary = true
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
-
-    // Release signing secrets live outside git: android/keystore.properties
-    // (storeFile, storePassword, keyAlias, keyPassword) or the matching
-    // CARPARK_* environment variables. See README "Build the Android app".
-    val signing = java.util.Properties().apply {
-        val f = rootProject.file("keystore.properties")
-        if (f.exists()) f.inputStream().use { load(it) }
-    }
-    fun secret(key: String, env: String): String? =
-        signing.getProperty(key) ?: System.getenv(env)
 
     signingConfigs {
         create("release") {
