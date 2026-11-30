@@ -42,7 +42,7 @@
     <string name="install_cancelled">Installation was cancelled. You can still save the APK.</string>
     <string name="sessions_title">Sessions</string>
     <string name="donation_title">Support development</string>
-    <string name="donation_body">A donation of €4 or more supports development of Android Auto Maker. VAT is added where it applies.</string>
+    <string name="donation_body">A donation of €4 or more supports development of Android Auto Maker, the original project CarPark Maker is based on. VAT is added where it applies.</string>
     <string name="donation_skip">No donation</string>
     <string name="donation_yes">Donate</string>
     <string name="donation_cancelled">The donation was not completed. The package is still being created.</string>

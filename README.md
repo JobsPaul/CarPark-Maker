@@ -70,22 +70,14 @@ The server also runs on Linux. Java, `adb`, and `aapt` are resolved via `JAVA_HO
 Easiest (Debian/Fedora/Arch/openSUSE):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/malebuffy/AndroidAutoMaker/master/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/OWNER/CarParkMaker/master/install.sh | REPO=OWNER/CarParkMaker bash
 ```
 
 This installs `nodejs>=18`, `java>=17`, `adb`, downloads the app to `/opt/carpark-maker`, fetches `build-tools` (`zipalign`, `apksigner.jar`, `aapt`) via Google's commandline tools (SDK license, not bundled here), runs `npm install`, and enables a `systemd --user` service. Open `http://127.0.0.1:4173`.
 
 Env overrides: `REPO=`, `REF=`, `PREFIX=` (e.g. `PREFIX=$HOME/carpark-maker` for rootless), `PORT=`, `BUILD_TOOLS_VERSION=`.
 
-On Arch Linux, install the `-git` package from the AUR instead (same layout under `/opt/carpark-maker`):
-
-```bash
-yay -S carpark-maker-git
-sudo carpark-maker-setup
-systemctl --user enable --now carpark-maker.service
-```
-
-Package page: https://aur.archlinux.org/packages/android-auto-maker-git — `packaging/aur/` holds the AUR sources (`PKGBUILD`, `.SRCINFO`, service/desktop/setup helper). It tracks the `linux-install` branch until upstream merges it.
+Replace `OWNER` with the GitHub account that hosts CarPark Maker.
 
 Prebuilt packages from a checkout:
 
