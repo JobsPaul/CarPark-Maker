@@ -118,11 +118,22 @@ Build this on Windows with JDK 17 and the Android SDK. The project uses Gradle 8
 sdk.dir=C:\\Users\\YourName\\AppData\\Local\\Android\\Sdk
 ```
 
-4. The release build is signed with `android/release.keystore`. That file is not part of the git checkout. Create it once from the `android` folder with the JDK `keytool`:
+4. The release build is signed with your own keystore. Neither the keystore nor its password is part of the git checkout. Create a keystore once from the `android` folder with the JDK `keytool`, choosing your own strong password and alias:
 
 ```powershell
-& "C:\Program Files\Java\jdk-17\bin\keytool.exe" -genkeypair -keystore release.keystore -alias automaker -keyalg RSA -keysize 2048 -validity 10000 -storepass automaker -keypass automaker -dname "CN=CarPark Maker, OU=Local, O=Local, C=US"
+& "C:\Program Files\Java\jdk-17\bin\keytool.exe" -genkeypair -keystore release.keystore -storetype PKCS12 -alias YOUR_ALIAS -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Your Name, C=XX"
 ```
+
+Then create `android/keystore.properties` (ignored by git) next to it:
+
+```properties
+storeFile=release.keystore
+storePassword=YOUR_PASSWORD
+keyAlias=YOUR_ALIAS
+keyPassword=YOUR_PASSWORD
+```
+
+On a build server, set `CARPARK_STORE_FILE`, `CARPARK_STORE_PASSWORD`, `CARPARK_KEY_ALIAS` and `CARPARK_KEY_PASSWORD` instead. Back up the keystore and its password somewhere safe: without them you cannot ship an update that installs over an existing copy.
 
 5. Build the release APK:
 

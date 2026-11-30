@@ -3,6 +3,7 @@ work/
 tests/
 tools/framework/
 tools/zipalign.exe
+tools/libwinpthread-1.dll
 tools/zipalign
 tools/lib64/
 tools/apksigner.jar
@@ -29,3 +30,4 @@ android/**/build-*/
 android/local.properties
 android/dist/
 android/release.keystore
+android/keystore.properties

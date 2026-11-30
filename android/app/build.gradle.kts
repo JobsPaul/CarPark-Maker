@@ -18,12 +18,25 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    // Release signing secrets live outside git: android/keystore.properties
+    // (storeFile, storePassword, keyAlias, keyPassword) or the matching
+    // CARPARK_* environment variables. See README "Build the Android app".
+    val signing = java.util.Properties().apply {
+        val f = rootProject.file("keystore.properties")
+        if (f.exists()) f.inputStream().use { load(it) }
+    }
+    fun secret(key: String, env: String): String? =
+        signing.getProperty(key) ?: System.getenv(env)
+
     signingConfigs {
         create("release") {
-            storeFile = rootProject.file("release.keystore")
-            storePassword = "automaker"
-            keyAlias = "automaker"
-            keyPassword = "automaker"
+            val store = secret("storeFile", "CARPARK_STORE_FILE")
+            if (store != null) {
+                storeFile = rootProject.file(store)
+                storePassword = secret("storePassword", "CARPARK_STORE_PASSWORD")
+                keyAlias = secret("keyAlias", "CARPARK_KEY_ALIAS")
+                keyPassword = secret("keyPassword", "CARPARK_KEY_PASSWORD")
+            }
         }
     }
 
